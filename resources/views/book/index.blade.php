@@ -1,7 +1,8 @@
+
 @include("template.header")
 
         <div class="container shadow mt-4 p-4">
-            <h1>Book List</h1>
+            <h1>Borrow List</h1>
             @if (session("success"))
                 <div class="alert alert-success">
                     {{ session("success") }}
@@ -23,27 +24,16 @@
                         <select 
                             class="form-control mb-2"
                             name="category_id">
-                            <option value=""> Select Category </option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->id }}">
-                                    {{ $category->category_name }}
-                                </option>
+                            <option value=""> Select Book </option>
+                            @foreach ($books as $book)
+                                <option value="{{ $book->id }}">{{ $book->title }}</option>                                
                             @endforeach
                         </select>
-                        <input 
+                        <select 
                             class="form-control mb-2"
-                            name="title"
-                            placeholder="Title"
-                            value="{{ old('title') }}"
-                            />
-                        <input 
-                            class="form-control mb-2"
-                            name="author"
-                            placeholder="Author"
-                            value="{{ old('author') }}"
-                            />
-                    </div>
-                    <div class="col-lg-6 col-12">
+                            name="category_id">
+                            <option value=""> Select Member </option>
+                        </select>
                         <input 
                             class="form-control mb-2"
                             type="number"
@@ -51,12 +41,23 @@
                             placeholder="qty"
                             value="{{ old('qty') }}"
                             />
+                        </div>
+                        <div class="col-lg-6 col-12">
                         <input 
+                            id="start_borrow"
                             class="form-control mb-2"
-                            type="number"
-                            name="year"
-                            placeholder="year"
-                            value="{{ old('year') }}"
+                            type="date"
+                            name="start_borrow"
+                            placeholder="Author"
+                            value="{{ old('start_borrow') }}"
+                            />
+                         <input 
+                            disabled
+                            id="end_borrow"
+                            class="form-control mb-2"
+                            type="date"
+                            name="end_borrow"
+                            placeholder="Author"
                             />
                         <button class="btn btn-primary my-2">
                             Submit
@@ -70,37 +71,25 @@
                     <thead>
                         <tr>
                             <th>No.</th>
-                            <th>Category Name</th>
-                            <th>Title</th>
-                            <th>Author</th>
+                            <th>Name</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Return Date</th>
                             <th>Qty</th>
-                            <th>Year</th>
+                            <th>Fine</th>
+                            <th>Borrow Status</th>
                             <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach($books as $book)
-                            <tr>
-                                <td>{{  $loop->index + 1 }} </td>
-                                <td>{{  $book->category_name }} </td>
-                                <td>{{  $book->title }} </td>
-                                <td>{{  $book->author }} </td>
-                                <td>{{  $book->qty }} </td>
-                                <td>{{  $book->year }} </td>
-                                <td>
-                                    <a href="/admin/book/{{  $book->id }}">Update</a>
-                                    <form method="POST" action="/admin/book/{{  $book->id }}">
-                                        @method('DELETE')
-                                         @csrf
-                                    <button type="submit">
-                                        Delete</submit>
-                                    </form>
-                                </td>
-                            </tr>
-                        @endforeach
+                        
                     </tbody>
                 </table>
             </div>
         </div>
+
+@push('js')
+    <script src="{{ asset('js/script.js') }}" ></script>
+@endpush()
 
 @include("template.footer")

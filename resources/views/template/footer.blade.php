@@ -1,2 +1,5 @@
+
+    
+    @stack("js")
     </body>
 </html>
